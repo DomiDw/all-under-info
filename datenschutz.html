@@ -11,12 +11,17 @@
     <h1>All under</h1>
     <nav aria-label="Informationen">
       <a href="index.html">Support</a>
+      <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html" aria-current="page">Datenschutz</a>
       <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
       <a href="konto-loeschen.html">Konto löschen</a>
     </nav>
   </header>
   <main>
+    <p>Diese Erklärung gilt für die All-under-App, die Website
+      <a href="https://www.all-under-app.org/">www.all-under-app.org</a> und die
+      Web-App unter <a href="https://app.all-under-app.org/">app.all-under-app.org</a>.
+      Der verfügbare Funktionsumfang unterscheidet sich je nach Plattform und Version.</p>
     <h2>1. Verantwortlicher</h2>
     <address>
       Dominik Eschenberg<br>
@@ -29,26 +34,39 @@
 
     <h2>2. Konto und gemeinsame Haushaltsfunktionen</h2>
     <p>Zur Anmeldung verarbeitet All under deine E-Mail-Adresse und ein Passwort.
-      Das Passwort wird nur als Hash gespeichert. Außerdem werden Profilname,
-      gegebenenfalls Profilbild, Haushaltsmitgliedschaften, Rollen und
-      ausgewählte Farben gespeichert.</p>
+      Das Passwort wird bei Supabase als Hash gespeichert. Wenn du auf dem
+      Anmeldebildschirm ausdrücklich die biometrische Anmeldung aktivierst,
+      speichert die App E-Mail-Adresse und Passwort zusätzlich im geschützten
+      Gerätespeicher. Fingerabdruck oder Gesichtserkennung werden vom
+      Betriebssystem geprüft; All under erhält und speichert keine
+      Fingerabdruck- oder Gesichtsdaten. Die Freigabe entsperrt die gespeicherten
+      Zugangsdaten. Diese gespeicherten Anmeldedaten werden bei der
+      Abmeldung und erfolgreicher Kontolöschung auf diesem Gerät entfernt;
+      eine Löschung per E-Mail entfernt keine lokalen Daten anderer Geräte.
+      Ältere gespeicherte Anmeldedaten
+      ohne diese ausdrückliche Zustimmung werden verworfen. Außerdem speichern
+      wir Profilname, gegebenenfalls Profilbild,
+      Haushaltsmitgliedschaften und Rollen. Farbeinstellungen und
+      Darstellungspräferenzen werden teilweise nur auf dem jeweiligen Gerät gespeichert.</p>
     <p>Bei der Registrierung speichern wir deine Bestätigung, mindestens
-      18 Jahre alt zu sein. Ein Geburtsdatum oder Ausweis wird nicht verarbeitet.
+      18 Jahre alt zu sein. Für Geburtstagsereignisse können ein Name,
+      Geburtstag und Geburtsjahr gespeichert werden; ein Ausweis wird nicht
+      verarbeitet.
       Zur Bestätigung deiner E-Mail-Adresse und zum Zurücksetzen des Passworts
       senden wir dir E-Mails mit einem Code oder Link.</p>
     <p>Je nach Nutzung werden Termine, Aufgaben, Zimmer, Rezepte und Fotos,
       Essenspläne, Einkaufslisten, Fixkosten- und Vertragsangaben,
       Haushaltsbuch-Ausgaben (Artikel, Beträge, Kategorie, Datum),
-      Reiseplanungen und Notizen gespeichert. Mitglieder eines Haushalts
-      können die gemeinsamen Inhalte sehen und bearbeiten.</p>
-    <p>Rezept-, Zimmer- und Profilbilder werden unter schwer zu erratenden
-      Adressen gespeichert. Wer eine konkrete Bildadresse kennt, kann das Bild
-      ohne Anmeldung abrufen. Lade deshalb keine vertraulichen Bilder als
-      Rezept-, Zimmer- oder Profilbild hoch.</p>
-    <p>Zu Verträgen können Anbieter, Kunden- und Vertragsnummer,
-      Kontaktangaben und PDF-Dokumente gespeichert werden. Vertrags-PDFs sind
-      privat gespeichert und nur für Mitglieder des Haushalts über kurzzeitig
-      gültige Links abrufbar.</p>
+      Reiseplanungen und Notizen gespeichert. Mitglieder eines
+      Haushalts können die gemeinsamen Inhalte sehen und bearbeiten.</p>
+    <p>Rezept-, Zimmer- und Profilbilder werden bei Supabase gespeichert und
+      über Bildlinks angezeigt. Wer einen gültigen Bildlink erhält, kann
+      das zugehörige Bild abrufen. Bei zeitlich begrenzten, signierten Links
+      endet diese Möglichkeit mit deren Ablauf; bereits heruntergeladene
+      Kopien lassen sich nicht zurückrufen. Veröffentliche Bildlinks nicht
+      und lade keine vertraulichen Bilder hoch.</p>
+    <p>Zu Verträgen können Anbieter, Kunden- und Vertragsnummer sowie
+      Kontaktangaben gespeichert werden.</p>
     <h3>Optionale Zwei-Faktor-Anmeldung</h3>
     <p>Sofern in deiner App-Version verfügbar, kannst du einen zusätzlichen
       Anmeldefaktor über eine Authenticator-App einrichten. Dabei werden die
@@ -64,7 +82,70 @@
       dafür fragt die App nach der Berechtigung für Benachrichtigungen.
       Es werden keine Push-Tokens an uns übermittelt.</p>
 
-    <h2>4. Wetter, Rezeptimporte, Bon-Scan und Vertragsanalyse</h2>
+    <h2>4. Website, Web-App und lokale Speicherung</h2>
+    <p>Beim Aufruf unserer Website und Web-App verarbeitet der Hosting-Anbieter
+      Cloudflare technische Verbindungsdaten, insbesondere IP-Adresse,
+      Zeitpunkt, angeforderte Adresse sowie Browser- und Geräteinformationen,
+      um die Seiten auszuliefern und den Betrieb zu schützen.</p>
+    <p>Die Web-App verwendet dein All-under-Konto und dieselben Haushaltsdaten
+      wie die mobile App. Verfügbare Bearbeitungsfunktionen, insbesondere im
+      Kalender, ändern die gemeinsamen Daten und sind dadurch auch in der
+      mobilen App sichtbar. Andere Bereiche können als Vorschau gekennzeichnet sein.</p>
+    <p>Die Anmeldesitzung wird im lokalen Browserspeicher gespeichert und
+      erneuert, damit du angemeldet bleiben kannst. Dashboard-Anordnung,
+      Größen und Sichtbarkeit von Bereichen werden ebenfalls lokal und
+      kontobezogen in diesem Browser gespeichert; sie werden nicht zwischen
+      deinen Geräten synchronisiert. Die mobile App speichert unter anderem
+      Sitzung, Sprache, Darstellung, Farben, Kalendereinstellungen und deine
+      Entscheidung zu KI-Scans auf dem jeweiligen Gerät.</p>
+    <p>Auf der Website kann die Web-App im Hintergrund prüfen, ob eine gültige
+      Anmeldung vorliegt. Dabei wird zwischen unseren Seiten nur dein
+      Anzeigename (ersatzweise deine E-Mail-Adresse) übermittelt, um den
+      passenden Anmelde- oder Dashboard-Link anzuzeigen, nicht dein Passwort
+      oder Sitzungstoken.</p>
+    <p>Diese Speicherzugriffe dienen der von dir angeforderten Anmeldung und
+      Bedienung, nicht Werbung oder einer websiteübergreifenden
+      Nutzungsverfolgung. Soweit sie für den ausdrücklich gewünschten Dienst
+      unbedingt erforderlich sind, erfolgt der Zugriff nach § 25 Abs. 2
+      Nr. 2 TDDDG; darüber hinaus erforderliche Einwilligungen sind gesondert
+      einzuholen. Du kannst lokale Daten über die Browser- oder
+      Geräteeinstellungen entfernen; dadurch gehen auch Anmeldung und lokale
+      Einstellungen verloren.</p>
+
+    <h2>5. Externe Kalender und Widgets</h2>
+    <p>Die mobile App kann nach deiner Betriebssystem-Freigabe ausgewählte,
+      bereits auf deinem Gerät synchronisierte Kalender lesen, etwa Google-
+      oder iCloud-Kalender. All under stellt dabei keine eigene direkte
+      Google- oder iCloud-Konto-Verbindung her und ändert die externen
+      Kalender nicht. Verarbeitet werden Kalenderkennungen und -namen,
+      Farben sowie Titel, Beginn, Ende, Ganztagsangabe und Ort der Termine;
+      Terminnotizen werden nicht in die Haushaltsfreigabe übernommen.</p>
+    <p>Bei <strong>„Nur ich“</strong> werden diese Termine für die Anzeige auf
+      deinem Gerät gelesen und nicht als freigegebene Termine auf unseren
+      Server hochgeladen. Erst mit <strong>„Alle im Haushalt“</strong> werden
+      die ausgewählten Kalenderdaten bei Supabase deinem Konto und Haushalt
+      zugeordnet gespeichert und anderen Mitgliedern zugänglich gemacht.
+      Die Freigabe umfasst bis zu 3000 Termine aus dem Zeitraum 30 Tage
+      zurück bis 366 Tage voraus und wird beim Synchronisieren ersetzt.</p>
+    <p>Mit dem Wechsel auf „Nur ich“ oder dem Abwählen aller Kalender wird
+      die serverseitige Freigabe gelöscht, sobald die Änderung erfolgreich
+      übertragen wurde. Eine Deinstallation allein löst diese Übertragung
+      nicht aus. Du kannst die Leseberechtigung in den Systemeinstellungen
+      entziehen und die Löschung verbliebener Freigaben beim Support verlangen.
+      Bei Kontolöschung werden deine freigegebenen externen Kalenderdaten
+      entfernt; die Originaltermine im Kalenderanbieter bleiben unverändert.</p>
+    <p>Kalender können Angaben über andere Personen oder sensible Inhalte
+      enthalten. Wähle nur Kalender aus, die du im Haushalt teilen darfst,
+      und informiere betroffene Personen, soweit erforderlich.</p>
+    <p>Wenn du ein Homescreen-Widget einrichtest, können Haushaltsinhalte wie
+      Aufgaben, Termine, Einkaufslisten und Beträge ohne erneute Anmeldung
+      auf dem Startbildschirm sichtbar sein. Für Aktualisierung und
+      Offlineanzeige werden Inhalte auf dem Gerät zwischengespeichert.
+      Die Anzeige kann zeitverzögert aktualisiert werden. Entferne Widgets,
+      wenn andere Personen diese Inhalte nicht sehen sollen; auf fremden
+      Geräten gespeicherte Kopien können wir nicht zurückrufen.</p>
+
+    <h2>6. Wetter, Rezeptimporte und Bildscans</h2>
     <p>Für die Wetteranzeige ruft die App Daten direkt bei Open-Meteo
       (<code>api.open-meteo.com</code>) ab. Dabei werden die in der App
       eingestellten Ortskoordinaten und technische Verbindungsdaten wie die
@@ -75,37 +156,23 @@
       technische Verbindungsdaten unseres Servers, nicht deine Daten.
       Bei YouTube-Links werden über die YouTube Data API (Google) öffentliche
       Videoinformationen abgefragt.</p>
-    <p>Wenn du im Haushaltsbuch einen Kassenbon fotografierst oder ein Foto
-      auswählst, sendet unser Server das Bild zur Texterkennung an die
-      Gemini API (Google). Zurück kommen nur erkannte Artikel, Preise
-      und Datum, die du vor dem Speichern prüfen kannst. Das Foto
-      wird von uns weder in der Datenbank noch im Dateispeicher abgelegt.
-      Fotografiere möglichst nur die gekauften Artikel und keine
-      Zahlungsdaten. Für den Scan fragt die App nach der Kamera- bzw.
-      Fotoberechtigung.</p>
-    <p>Ein Rezeptfoto oder Screenshot wird nur nach deiner Auswahl zur
-      Erkennung an Gemini übermittelt und von uns nicht in Datenbank oder
-      Dateispeicher abgelegt. Ein Vertrags-PDF wird weiterhin im privaten
-      Supabase-Dateispeicher aufbewahrt. Erst wenn du die optionale
-      Vertragsanalyse ausdrücklich startest, erhält Gemini eine Kopie des PDFs;
-      dafür ist eine aktuell bestätigte Zwei-Faktor-Anmeldung erforderlich.
-      Erkannte Angaben werden zunächst nur als Vorschau angezeigt und erst
-      nach deiner Bestätigung in die Vertragsfelder übernommen. Google kann
-      übermittelte Inhalte nach den eigenen Gemini-API-Bedingungen zur
-      Verarbeitung und Missbrauchsabwehr vorübergehend speichern. Im
-      kostenpflichtigen Gemini-API-Tarif werden die Inhalte nicht zum
-      Modelltraining verwendet; die Aufbewahrung durch Google richtet sich
-      nach den dort geltenden Bedingungen.</p>
-    <p>Du kannst auch eine neu ausgewählte PDF vor dem Speichern analysieren
-      lassen. Die Analyse legt keine zusätzliche Datei in Supabase ab. Erst
-      wenn du den Vertrag mit dem ausgewählten Anhang ausdrücklich speicherst,
-      wird diese PDF im privaten Vertrags-Dateispeicher abgelegt.</p>
-
-    <h2>5. Dienstleister</h2>
+    <p>Wenn du einen Kassenbon oder ein Rezeptbild scannst, fragt die App
+      zuerst deine Einwilligung ab. Nach deiner Auswahl wird das Bild über
+      unseren Server an die Gemini API von Google zur Erkennung übermittelt.
+      Erkannte Angaben werden dir vor dem Speichern zur Prüfung angezeigt.
+      Das Bild wird von uns nicht in der Datenbank oder im Dateispeicher
+      abgelegt. Du kannst die Einwilligung in den Einstellungen für künftige
+      Scans widerrufen. Die Verarbeitung durch Google richtet sich nach den
+      Bedingungen des für diesen API-Zugang geltenden Google-Dienstes.</p>
+    <p>Fotografiere möglichst nur die benötigten Informationen und keine
+      Zahlungsdaten. Für die Aufnahme oder Auswahl eines Bildes benötigt die
+      App die entsprechende Kamera- bzw. Fotoberechtigung.</p>
+    <h2>7. Dienstleister</h2>
     <ul>
       <li><strong>Supabase</strong> (Supabase Inc.): Anmeldung, Datenbank,
         Dateispeicher und Serverfunktionen. Projektregion: EU (Irland).
-        Mit Supabase besteht ein Auftragsverarbeitungsvertrag.</li>
+        <a href="https://supabase.com/privacy">Datenschutzhinweise</a> und
+        <a href="https://supabase.com/legal/dpa">Informationen zur Auftragsverarbeitung</a>.</li>
       <li><strong>Brevo</strong> (Sendinblue SAS, Frankreich):
         Versand der Bestätigungs- und Passwort-E-Mails.</li>
       <li><strong>Expo / EAS</strong> (650 Industries Inc., USA):
@@ -113,27 +180,35 @@
         technische Verbindungsdaten wie die IP-Adresse verarbeitet.</li>
       <li><strong>Apple und Google</strong>: Vertrieb der App über App Store
         und Google Play nach deren eigenen Datenschutzbestimmungen.</li>
-      <li><strong>Open-Meteo</strong>: Wetterdaten (siehe Abschnitt 4).</li>
+      <li><strong>Open-Meteo</strong>: Wetterdaten (siehe Abschnitt 6).</li>
       <li><strong>Google</strong>: YouTube Data API für Rezeptimporte,
-        Gemini API (kostenpflichtiger Dienst, Google verwendet die Inhalte
-        nicht zum Training seiner Modelle) zum freiwilligen Auslesen von
-        Rezeptfotos, Kassenbons und Vertrags-PDFs sowie Gmail für den
-        E-Mail-Support.</li>
+        Gemini API für die von dir ausdrücklich freigegebenen Rezeptbild- und
+        Kassenbon-Scans sowie Gmail für den E-Mail-Support.</li>
+      <li><strong>Cloudflare</strong> (Cloudflare, Inc., USA): Hosting und
+        technische Auslieferung unserer Website und Web-App.
+        <a href="https://www.cloudflare.com/privacypolicy/">Datenschutzhinweise</a>.</li>
       <li><strong>GitHub Pages</strong> (GitHub Inc., USA): Hosting dieser
         Informationsseiten. Dabei werden Verbindungsdaten wie die IP-Adresse
         verarbeitet.</li>
     </ul>
-    <p>Soweit Daten in Länder außerhalb der EU, insbesondere in die USA,
-      übermittelt werden, erfolgt dies auf Grundlage eines
-      Angemessenheitsbeschlusses (EU-US Data Privacy Framework), sofern der
-      Anbieter zertifiziert ist, oder auf Grundlage von
-      EU-Standardvertragsklauseln.</p>
+    <p>Einige Anbieter können Daten außerhalb der EU, insbesondere in den
+      USA, verarbeiten. Soweit erforderlich, stützen wir Übermittlungen auf
+      einen jeweils anwendbaren Angemessenheitsbeschluss (einschließlich des
+      EU-US Data Privacy Framework, sofern der konkrete Anbieter dafür
+      zertifiziert ist) oder auf EU-Standardvertragsklauseln. Die
+      tatsächlichen Zertifizierungen und Vertragsstände richten sich nach
+      den aktuellen Anbieterinformationen.</p>
 
-    <h2>6. Zwecke und Rechtsgrundlagen</h2>
+    <h2>8. Zwecke und Rechtsgrundlagen</h2>
     <ul>
-      <li>Konto, Haushaltsfunktionen, E-Mail-Bestätigung, Rezeptimporte,
-        Bon-Scan, Vertragsanalyse und Wetter: Bereitstellung der von dir genutzten Funktionen
+      <li>Konto, Haushaltsfunktionen, E-Mail-Bestätigung, Rezeptimporte und
+        Wetter sowie die von dir angeforderte Web-Nutzung, Kalenderanzeige
+        und Widgets: Bereitstellung der von dir genutzten Funktionen
         (Art. 6 Abs. 1 lit. b DSGVO).</li>
+      <li>Bon- und Rezeptbild-Scans: deine Einwilligung
+        (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit für künftige
+        Scans in den Einstellungen widerrufen; die Rechtmäßigkeit der bis zum
+        Widerruf erfolgten Verarbeitung bleibt unberührt.</li>
       <li>Technische Verbindungsdaten, Missbrauchsschutz und Fehlerbehebung:
         berechtigtes Interesse an einem sicheren und stabilen Betrieb
         (Art. 6 Abs. 1 lit. f DSGVO).</li>
@@ -146,25 +221,37 @@
       Freitextfelder ein, sofern das nicht nötig ist. Diese sind für alle
       Mitglieder deines Haushalts sichtbar.</p>
 
-    <h2>7. Keine Werbung, kein Tracking, keine Käufe</h2>
-    <p>All under enthält keine Werbung, keine Tracking- oder Analyse-SDKs und
-      verwendet keine Werbe-ID. Die aktuelle Version enthält keine In-App-Käufe.
-      Sollte künftig ein Abo eingeführt werden, ergänzen wir diese Erklärung
-      vorher um die dafür nötigen Angaben.</p>
+    <h2>9. Werbung, Tracking und Kosten</h2>
+    <p>All under enthält keine Werbung, verwendet keine Werbe-ID und setzt
+      keine Tracking- oder Analyse-SDKs ein. Der aktuell angebotene Dienst ist
+      kostenlos und enthält keine In-App-Käufe. Vor der Einführung
+      kostenpflichtiger Angebote oder neuer Zahlungsdienstleister informieren
+      wir dich und aktualisieren die betroffenen Hinweise.</p>
 
-    <h2>8. Speicherdauer und Löschung</h2>
+    <h2>10. Speicherdauer und Löschung</h2>
     <p>Konto- und Haushaltsdaten speichern wir, bis du sie löschst oder dein
       Konto löschst. Die Kontolöschung ist in der App und per
       <a href="konto-loeschen.html">Löschanfrage</a> möglich. Gemeinsame
       Inhalte bleiben für andere Mitglieder erhalten; beim letzten Mitglied
       wird der ganze Haushalt gelöscht.</p>
-    <p>Wir legen keine eigenen Datenbanksicherungen an. Technische Protokolle
-      bei Supabase werden nach dessen Vorgaben automatisch nach kurzer Zeit
-      gelöscht. E-Mails zu abgeschlossenen Supportanfragen löschen wir
+    <p>Wir erstellen manuelle Sicherungen der Live-Datenbank und des
+      Dateispeichers auf einem verschlüsselten Laufwerk. Diese können auch
+      bereits aus dem aktiven System gelöschte Daten enthalten und werden
+      spätestens drei Monate nach ihrer Erstellung gelöscht oder
+      überschrieben. Sie dienen nur der Wiederherstellung und werden nicht
+      für den laufenden App-Betrieb genutzt. Vor einer Wiederinbetriebnahme
+      nach Wiederherstellung sind zwischenzeitliche Löschungen erneut zu
+      berücksichtigen.</p>
+    <p>Zusätzliche Sicherungen und technische Protokolle der Hosting-Anbieter
+      unterliegen deren tarif- und dienstabhängigen Aufbewahrungs- und
+      Rotationsfristen. Diese sind von unserer eigenen Drei-Monats-Frist zu
+      unterscheiden. Auskunft zur für deine Anfrage maßgeblichen
+      Verarbeitung erhältst du über den oben genannten Kontakt.
+      E-Mails zu abgeschlossenen Support- und Löschanfragen löschen wir
       spätestens drei Monate nach Abschluss, soweit keine gesetzliche
       Aufbewahrungspflicht besteht.</p>
 
-    <h2>9. Deine Rechte</h2>
+    <h2>11. Deine Rechte</h2>
     <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung
       der Verarbeitung, Datenübertragbarkeit und Widerspruch gegen
       Verarbeitungen auf Grundlage berechtigter Interessen.
@@ -178,7 +265,7 @@
       Informationsfreiheit Nordrhein-Westfalen
       (<a href="https://www.ldi.nrw.de/">www.ldi.nrw.de</a>).</p>
 
-    <p>Stand: 6. November 2026</p>
+    <p>Stand: 10. Dezember 2026</p>
   </main>
 </body>
 </html>
