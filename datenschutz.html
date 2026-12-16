@@ -59,6 +59,11 @@
       Haushaltsbuch-Ausgaben (Artikel, Beträge, Kategorie, Datum),
       Reiseplanungen und Notizen gespeichert. Mitglieder eines
       Haushalts können die gemeinsamen Inhalte sehen und bearbeiten.</p>
+    <p>Wenn ein Haushaltsabo gekauft oder wiederhergestellt wird, verarbeiten
+      wir die Haushaltskennung sowie Produkt-, Transaktions- und
+      Zugangsstatusdaten, um den Kauf serverseitig zu prüfen und den Zugang
+      dem richtigen Haushalt zuzuordnen. Apple bzw. Google wickeln den
+      Bezahlvorgang im jeweiligen Store ab.</p>
     <p>Rezept-, Zimmer- und Profilbilder werden bei Supabase gespeichert und
       über Bildlinks angezeigt. Wer einen gültigen Bildlink erhält, kann
       das zugehörige Bild abrufen. Bei zeitlich begrenzten, signierten Links
@@ -83,10 +88,11 @@
       Es werden keine Push-Tokens an uns übermittelt.</p>
 
     <h2>4. Website, Web-App und lokale Speicherung</h2>
-    <p>Beim Aufruf unserer Website und Web-App verarbeitet der Hosting-Anbieter
-      Cloudflare technische Verbindungsdaten, insbesondere IP-Adresse,
-      Zeitpunkt, angeforderte Adresse sowie Browser- und Geräteinformationen,
-      um die Seiten auszuliefern und den Betrieb zu schützen.</p>
+    <p>Beim Aufruf unserer Website und Web-App verarbeitet der jeweilige
+      technische Hosting- und Auslieferungsdienst Verbindungsdaten,
+      insbesondere IP-Adresse, Zeitpunkt, angeforderte Adresse sowie Browser-
+      und Geräteinformationen, um die Seiten auszuliefern und den Betrieb zu
+      schützen.</p>
     <p>Die Web-App verwendet dein All-under-Konto und dieselben Haushaltsdaten
       wie die mobile App. Verfügbare Bearbeitungsfunktionen, insbesondere im
       Kalender, ändern die gemeinsamen Daten und sind dadurch auch in der
@@ -96,8 +102,8 @@
       Größen und Sichtbarkeit von Bereichen werden ebenfalls lokal und
       kontobezogen in diesem Browser gespeichert; sie werden nicht zwischen
       deinen Geräten synchronisiert. Die mobile App speichert unter anderem
-      Sitzung, Sprache, Darstellung, Farben, Kalendereinstellungen und deine
-      Entscheidung zu KI-Scans auf dem jeweiligen Gerät.</p>
+      Sitzung, Sprache, Darstellung, Farben und Kalendereinstellungen auf
+      dem jeweiligen Gerät.</p>
     <p>Auf der Website kann die Web-App im Hintergrund prüfen, ob eine gültige
       Anmeldung vorliegt. Dabei wird zwischen unseren Seiten nur dein
       Anzeigename (ersatzweise deine E-Mail-Adresse) übermittelt, um den
@@ -156,14 +162,36 @@
       technische Verbindungsdaten unseres Servers, nicht deine Daten.
       Bei YouTube-Links werden über die YouTube Data API (Google) öffentliche
       Videoinformationen abgefragt.</p>
-    <p>Wenn du einen Kassenbon oder ein Rezeptbild scannst, fragt die App
-      zuerst deine Einwilligung ab. Nach deiner Auswahl wird das Bild über
-      unseren Server an die Gemini API von Google zur Erkennung übermittelt.
-      Erkannte Angaben werden dir vor dem Speichern zur Prüfung angezeigt.
-      Das Bild wird von uns nicht in der Datenbank oder im Dateispeicher
-      abgelegt. Du kannst die Einwilligung in den Einstellungen für künftige
-      Scans widerrufen. Die Verarbeitung durch Google richtet sich nach den
-      Bedingungen des für diesen API-Zugang geltenden Google-Dienstes.</p>
+    <p>Vor jedem einzelnen Bon- oder Rezeptbildscan fragt die App gesondert,
+      ob du genau dieses Bild an Google Gemini senden möchtest. Ohne deine
+      ausdrückliche Bestätigung wird kein Bild für den KI-Scan übertragen.
+      Bei einem Bon können im Bild insbesondere Händlername, Einkaufsdatum,
+      gekaufte Artikel, Preise und Gesamtsumme stehen; bei einem Rezeptbild
+      insbesondere Rezeptname, Zutaten und Zubereitung. Beide Bildarten
+      können außerdem weitere sichtbare personenbezogene Daten enthalten.
+      Die App übermittelt das ausgewählte Bild samt Bildformat an eine
+      Supabase-Serverfunktion, die es zur Erkennung an die Gemini API von
+      Google weiterleitet. Google erhält damit das Bild und verarbeitet es,
+      um die jeweils genannten Angaben zu erkennen und an die App
+      zurückzugeben. Für den API-Aufruf erforderliche technische Nutzungs-
+      und Verbindungsdaten werden ebenfalls verarbeitet.</p>
+    <p>All under speichert das übermittelte Bild nicht in der App-Datenbank
+      oder im Dateispeicher. Erkannte Angaben werden dir in der App zur
+      Prüfung angezeigt; du entscheidest anschließend selbst, ob du sie
+      übernimmst und speicherst. Für diese Funktion wird die Gemini API als
+      kostenpflichtiger Google-Dienst mit aktivem Cloud Billing verwendet.
+      Nach den <a href="https://ai.google.dev/gemini-api/terms#data-use-paid">Bedingungen für bezahlte Gemini-API-Dienste</a>
+      verwendet Google Prompts, Bilder und Antworten nicht zur Verbesserung
+      seiner Produkte. Google verarbeitet sie nach dem
+      <a href="https://business.safety.google/processorterms/">Google Data Processing Addendum</a>
+      und kann sie für einen begrenzten Zeitraum ausschließlich zur
+      Erkennung und Verhinderung von Richtlinienverstößen, zur Sicherheit
+      des Dienstes und für gesetzlich erforderliche Offenlegungen
+      protokollieren. Solche Daten können vorübergehend in Ländern
+      verarbeitet oder zwischengespeichert werden, in denen Google oder
+      seine Dienstleister Einrichtungen betreiben. Du kannst die jeweilige
+      Übermittlung vor dem Absenden abbrechen; eine dauerhafte allgemeine
+      Einwilligung wird nicht gespeichert.</p>
     <p>Fotografiere möglichst nur die benötigten Informationen und keine
       Zahlungsdaten. Für die Aufnahme oder Auswahl eines Bildes benötigt die
       App die entsprechende Kamera- bzw. Fotoberechtigung.</p>
@@ -179,14 +207,22 @@
         Bereitstellung von App-Updates. Beim Prüfen auf Updates werden
         technische Verbindungsdaten wie die IP-Adresse verarbeitet.</li>
       <li><strong>Apple und Google</strong>: Vertrieb der App über App Store
-        und Google Play nach deren eigenen Datenschutzbestimmungen.</li>
+        und Google Play sowie Abwicklung von In-App-Käufen nach deren eigenen
+        Datenschutzbestimmungen.</li>
+      <li><strong>RevenueCat</strong>: technische Bereitstellung und
+        Überprüfung von Store-Angeboten, Kaufbelegen und Abozugängen. Dazu
+        werden insbesondere die Haushaltskennung (App User ID), Produkt- und
+        Transaktionskennungen sowie Kauf- und Ablaufstatus verarbeitet.
+        <a href="https://www.revenuecat.com/privacy/">Datenschutzhinweise</a>
+        und <a href="https://www.revenuecat.com/dpa">Informationen zur
+        Auftragsverarbeitung</a>.</li>
       <li><strong>Open-Meteo</strong>: Wetterdaten (siehe Abschnitt 6).</li>
-      <li><strong>Google</strong>: YouTube Data API für Rezeptimporte,
-        Gemini API für die von dir ausdrücklich freigegebenen Rezeptbild- und
-        Kassenbon-Scans sowie Gmail für den E-Mail-Support.</li>
-      <li><strong>Cloudflare</strong> (Cloudflare, Inc., USA): Hosting und
-        technische Auslieferung unserer Website und Web-App.
-        <a href="https://www.cloudflare.com/privacypolicy/">Datenschutzhinweise</a>.</li>
+      <li><strong>Google</strong>: Gemini API zur Verarbeitung der von dir
+        vor jedem einzelnen Scan freigegebenen Rezept- und Kassenbonbilder
+        sowie YouTube Data API für Rezeptimporte und Gmail für den
+        E-Mail-Support. Für die Gemini API gelten die oben beschriebenen
+        Bedingungen des kostenpflichtigen Dienstes und das Google Data
+        Processing Addendum.</li>
       <li><strong>GitHub Pages</strong> (GitHub Inc., USA): Hosting dieser
         Informationsseiten. Dabei werden Verbindungsdaten wie die IP-Adresse
         verarbeitet.</li>
@@ -205,10 +241,15 @@
         Wetter sowie die von dir angeforderte Web-Nutzung, Kalenderanzeige
         und Widgets: Bereitstellung der von dir genutzten Funktionen
         (Art. 6 Abs. 1 lit. b DSGVO).</li>
-      <li>Bon- und Rezeptbild-Scans: deine Einwilligung
-        (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit für künftige
-        Scans in den Einstellungen widerrufen; die Rechtmäßigkeit der bis zum
-        Widerruf erfolgten Verarbeitung bleibt unberührt.</li>
+      <li>Bon- und Rezeptbild-Scans: deine gesonderte Einwilligung vor jeder
+        einzelnen Übermittlung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst die
+        Einwilligung jeweils ablehnen oder die Übermittlung vor dem Absenden
+        abbrechen. Die Rechtmäßigkeit einer bereits erfolgten Verarbeitung
+        bleibt davon unberührt.</li>
+      <li>Abschluss, Prüfung, Wiederherstellung und Verwaltung eines
+        Haushaltsabos sowie die Zuordnung des Zugangs zu einem Haushalt:
+        Bereitstellung des ausdrücklich bestellten Abos
+        (Art. 6 Abs. 1 lit. b DSGVO).</li>
       <li>Technische Verbindungsdaten, Missbrauchsschutz und Fehlerbehebung:
         berechtigtes Interesse an einem sicheren und stabilen Betrieb
         (Art. 6 Abs. 1 lit. f DSGVO).</li>
@@ -223,10 +264,17 @@
 
     <h2>9. Werbung, Tracking und Kosten</h2>
     <p>All under enthält keine Werbung, verwendet keine Werbe-ID und setzt
-      keine Tracking- oder Analyse-SDKs ein. Der aktuell angebotene Dienst ist
-      kostenlos und enthält keine In-App-Käufe. Vor der Einführung
-      kostenpflichtiger Angebote oder neuer Zahlungsdienstleister informieren
-      wir dich und aktualisieren die betroffenen Hinweise.</p>
+      keine Tracking- oder Analyse-SDKs ein. Ein Haushalt kann ab Erstellung
+      21 Tage kostenlos und ohne automatische Abbuchung genutzt werden.
+      Danach ist für weiteren Zugriff ein ausdrücklich gekauftes, automatisch
+      verlängerndes Monats- oder Jahresabo erforderlich. Ein Mitglied bezahlt
+      im App Store oder bei Google Play für den ausgewählten Haushalt; alle
+      Mitglieder dieses Haushalts erhalten Zugang. Die vor dem Kauf im Store
+      angezeigten Preise sind maßgeblich; die vorgesehenen Europreise sind
+      6,99&nbsp;EUR monatlich oder 54,99&nbsp;EUR jährlich. Ein Kauf über die
+      Website wird nicht angeboten. RevenueCat verarbeitet die zur
+      Kaufprüfung und Zugangsverwaltung erforderlichen Kennungen und
+      Abo-Statusdaten.</p>
 
     <h2>10. Speicherdauer und Löschung</h2>
     <p>Konto- und Haushaltsdaten speichern wir, bis du sie löschst oder dein
@@ -234,6 +282,15 @@
       <a href="konto-loeschen.html">Löschanfrage</a> möglich. Gemeinsame
       Inhalte bleiben für andere Mitglieder erhalten; beim letzten Mitglied
       wird der ganze Haushalt gelöscht.</p>
+    <p>Wird nach dem 21-tägigen Testzeitraum kein Haushaltsabo gekauft,
+      können die gemeinsamen Haushaltsinhalte und Haushaltsbilder frühestens
+      30 Tage nach dessen Ende gelöscht werden. Nach einem bezahlten Zugang
+      werden Haushaltsinhalte frühestens 180 Tage nach Ende des bezahlten
+      Zugangs gelöscht. Das Konto und andere Haushalte werden dadurch nicht
+      automatisch gelöscht. Bei vollständiger Haushaltslöschung wird auch
+      RevenueCat um Entfernung des zugehörigen Profils gebeten; die
+      Bestätigung des Anbieters erfolgt asynchron. Store-eigene Kaufnachweise
+      unterliegen den Aufbewahrungsregeln von Apple bzw. Google.</p>
     <p>Wir erstellen manuelle Sicherungen der Live-Datenbank und des
       Dateispeichers auf einem verschlüsselten Laufwerk. Diese können auch
       bereits aus dem aktiven System gelöschte Daten enthalten und werden
@@ -265,7 +322,7 @@
       Informationsfreiheit Nordrhein-Westfalen
       (<a href="https://www.ldi.nrw.de/">www.ldi.nrw.de</a>).</p>
 
-    <p>Stand: 10. Dezember 2026</p>
+    <p>Stand: 16. Dezember 2026</p>
   </main>
 </body>
 </html>
